@@ -7,6 +7,7 @@ import Icon from './Icon';
 import SocialLinks from './SocialLinks';
 import { openLeadPopup } from './LeadPopup';
 import { NAV, SERVICES, PRODUCTS, SITE, tel, mapsLink } from '@/data/site';
+import { ENERGY_BRANDS } from '@/data/energy';
 
 function MenuList({ menu, onPick }) {
   if (menu === 'services') {
@@ -41,6 +42,18 @@ function MenuList({ menu, onPick }) {
           <Link key={p.slug} href={`/products/${p.slug}`} onClick={onPick}>
             <Icon name="check" />
             {p.title}
+          </Link>
+        ))}
+      </div>
+      <div className="drop-energy">
+        <Link href="/products#energy" className="drop-h" onClick={onPick}>Inverters &amp; Energy Storage</Link>
+        {ENERGY_BRANDS.map((b) => (
+          <Link key={b.key} href={`/products/${b.slug}`} className="drop-brand" onClick={onPick}>
+            <img src={`/img/energy/${b.thumb}.webp`} alt="" loading="lazy" />
+            <span>
+              <b>{b.name}</b>
+              <small>{b.tagline}</small>
+            </span>
           </Link>
         ))}
       </div>

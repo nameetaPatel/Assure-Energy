@@ -1,4 +1,5 @@
 import './globals.css';
+import './energy.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';

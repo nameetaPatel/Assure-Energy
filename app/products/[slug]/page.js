@@ -7,17 +7,21 @@ import SectionTitle from '@/components/SectionTitle';
 import ContactForm from '@/components/ContactForm';
 import Icon from '@/components/Icon';
 import { ProductCard } from '@/components/Cards';
+import BrandPage from '@/components/energy/EnergyPage';
 import { PRODUCTS, productsByGroup } from '@/data/site';
+import { ENERGY_BRANDS, findBrand, eimg } from '@/data/energy';
 
 const find = (slug) => PRODUCTS.find((p) => p.slug === slug);
 
 // Builds one static page per product at build time.
 export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+  return [...PRODUCTS, ...ENERGY_BRANDS].map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  const b = findBrand(slug);
+  if (b) return { title: `${b.name} ${b.tagline}`, description: b.intro, openGraph: { images: [eimg(b.thumb)] } };
   const p = find(slug);
   if (!p) return {};
   return { title: p.title, description: p.short, openGraph: { images: [`/img/${p.img}.jpg`] } };
@@ -25,6 +29,8 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductDetail({ params }) {
   const { slug } = await params;
+  const b = findBrand(slug);
+  if (b) return <BrandPage brand={b} />;
   const p = find(slug);
   if (!p) notFound();
   const isStructure = p.group === 'structure';
@@ -86,6 +92,7 @@ export default async function ProductDetail({ params }) {
             groups={[
               { title: 'Solar Products', items: productsByGroup('product') },
               { title: 'Solar Structures', items: productsByGroup('structure') },
+              { title: 'Inverters & Energy Storage', items: ENERGY_BRANDS.map((x) => ({ slug: x.slug, title: x.name })) },
             ]}
           />
         </div>
