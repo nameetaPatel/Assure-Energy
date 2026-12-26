@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { SpecTable } from './SpecTable';
-import { GIFTS, GIFT_FILTERS, eimg } from '@/data/energy';
 
 // Tabs that switch between several spec tables.
 export function SpecTabs({ tables, note }) {
@@ -21,35 +20,6 @@ export function SpecTabs({ tables, note }) {
       </div>
       {note && <p className="e-note">{note}</p>}
     </div>
-  );
-}
-
-// Eastman PartnerFirst gift grid with category filter.
-export function GiftGrid() {
-  const [f, setF] = useState('all');
-  const list = f === 'all' ? GIFTS : GIFTS.filter((g) => g.c === f);
-  return (
-    <>
-      <div className="gift-filters" role="group" aria-label="Filter rewards">
-        {GIFT_FILTERS.map(([k, label]) => {
-          const n = k === 'all' ? GIFTS.length : GIFTS.filter((g) => g.c === k).length;
-          return (
-            <button key={k} type="button" aria-pressed={f === k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>
-              {label} <span>{n}</span>
-            </button>
-          );
-        })}
-      </div>
-      <ul className="gift-grid">
-        {list.map((g) => (
-          <li key={g.img} className="gift">
-            <span className="gift-pic"><img src={eimg('gifts/' + g.img)} alt="" loading="lazy" /></span>
-            <span className="gift-pts"><b>{g.pts.toLocaleString('en-IN')}</b> points</span>
-            <h3>{g.t}</h3>
-          </li>
-        ))}
-      </ul>
-    </>
   );
 }
 

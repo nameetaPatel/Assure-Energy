@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import { EHead, Ticks } from './Blocks';
-import { SpecTabs, GiftGrid } from './Interactive';
-import { EASTMAN_SPECS, EASTMAN_HYBRID_SPECS, HYBRID_COMPARE, GIFTS, eimg } from '@/data/energy';
+import { SpecTabs } from './Interactive';
+import { EASTMAN_SPECS, EASTMAN_HYBRID_SPECS, HYBRID_COMPARE, eimg } from '@/data/energy';
 
 const EASTMAN_ASSURE = [
   { t: 'AI-powered voice bot', icon: 'chat', p: ['Instant support anytime, without waiting or follow-ups.', 'Raise requests and check warranty or complaint status in seconds.'], line: '78884 78885', href: 'tel:+917888478885' },
@@ -12,79 +12,7 @@ const EASTMAN_ASSURE = [
 ];
 
 // ===================================================================
-//  1. Eastman PartnerFirst Rewards: Gift Catalogue
-// ===================================================================
-export function RewardsPage({ p }) {
-  const trips = GIFTS.filter((g) => g.c === 'travel').length;
-  return (
-    <div className="e-prod" id={p.slug}>
-      <section className="rw-hero">
-        <div className="wrap rw-hero-grid">
-          <div>
-            <span className="rw-brand">Eastman · Dealer loyalty program</span>
-            <h2 className="sec-h"><span>PartnerFirst</span> Rewards Program</h2>
-            <p className="rw-tag">Powering Loyalty. Rewarding Growth.</p>
-            <p className="rw-dates"><span>Program duration</span>1st January 2026 to 31st December 2026</p>
-            <p className="rw-by">An exclusive dealer loyalty program by <b>Eastman Auto &amp; Power Limited</b>.</p>
-            <div className="e-btns">
-              <a className="btn e-btn-y" href="#rewards">Browse the gift catalogue</a>
-              <a className="btn ghost" href="#enrol">How to enrol</a>
-            </div>
-          </div>
-          <div className="rw-cover"><img src={eimg('gift-cover')} alt="Eastman PartnerFirst Rewards Program gift catalogue cover" /></div>
-        </div>
-      </section>
-
-      <section className="rw-stats">
-        <div className="wrap">
-          <div><b>{GIFTS.length}</b><span>rewards to choose from</span></div>
-          <div><b>10,001</b><span>points to redeem your first reward</span></div>
-          <div><b>{trips}</b><span>international holidays</span></div>
-          <div><b>12 months</b><span>to earn: all of 2026</span></div>
-        </div>
-      </section>
-
-      <section className="sec">
-        <div className="wrap">
-          <EHead center kicker="How it works" title="Earn on every Eastman order, redeem for what you love" />
-          <ol className="rw-steps">
-            <li><b>1</b><h3>Enrol on the PowerOne App</h3><p>Download the Eastman PowerOne App from Google Play or the App Store and register as a partner.</p></li>
-            <li><b>2</b><h3>Earn points</h3><p>Collect points on your Eastman purchases throughout the program year.</p></li>
-            <li><b>3</b><h3>Redeem rewards</h3><p>Pick any reward your points cover, or choose Eastman products using your earned points.</p></li>
-          </ol>
-        </div>
-      </section>
-
-      <section className="sec rw-cat" id="rewards">
-        <div className="wrap">
-          <EHead center kicker="Gift catalogue 2026" title="Choose your reward" text="From a 10,001-point microwave to a 10,00,001-point Maruti Suzuki Baleno. Filter by category to find yours." />
-          <GiftGrid />
-          <p className="e-note center">*Dealers can choose Eastman products using their earned points. Vehicles are ex-showroom. Rewards and points are as listed in Eastman&apos;s 2026 gift catalogue and may be changed by Eastman.</p>
-        </div>
-      </section>
-
-      <section className="rw-enrol" id="enrol">
-        <div className="wrap rw-enrol-grid">
-          <div className="rw-bubble"><h2>Haven&apos;t enrolled yet?</h2></div>
-          <div>
-            <h3>Download the PowerOne App</h3>
-            <span className="rw-pill">Enrol today</span>
-            <p>Contact your distributor or Eastman representative to get started. Buying Eastman through Assure Energy System? Our team can help you with enrolment and orders.</p>
-            <ul className="rw-contacts">
-              <li><Icon name="phone" /><a href="tel:+911244682650">+91-124-4682650</a></li>
-              <li><Icon name="wa" /><a href="https://wa.me/917872878728" target="_blank" rel="noopener noreferrer">78728 78728</a></li>
-              <li><Icon name="mail" /><a href="mailto:support@eaplworld.com">support@eaplworld.com</a></li>
-            </ul>
-            <Link className="btn e-btn-y" href="#enquire">Talk to Assure Energy</Link>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-// ===================================================================
-//  2. Eastman Solar Grid Tie Inverters (GridXcel + SolarLink)
+//  1. Eastman Solar Grid Tie Inverters (GridXcel + SolarLink)
 // ===================================================================
 const WHY_EASTMAN = [
   ['bolt', 'High efficiency MPPT (up to 98.5%)', 'Delivers maximum solar energy conversion with advanced MPPT technology, ensuring higher generation and faster ROI.'],
@@ -234,7 +162,7 @@ export function GridTiePage({ p }) {
 }
 
 // ===================================================================
-//  3. Eastman Solar Hybrid Inverter IP65 (Low Voltage)
+//  2. Eastman Solar Hybrid Inverter IP65 (Low Voltage)
 //  Content from brochure EAPL/IP65LV/2026/V1.
 const HY_VS = [
   ['shield', 'Grid safe & compliant', 'iTHD < 3%: fully grid compliant', 'iTHD < 15%: risk of grid non-compliance'],

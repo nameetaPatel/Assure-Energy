@@ -150,56 +150,6 @@
 .drop-brand small { color: var(--muted); font-size: .76rem; }
 .drop a.drop-brand:hover b { color: var(--red); }
 
-/* =================== Eastman: PartnerFirst Rewards =================== */
-.rw-hero { background: radial-gradient(circle at 80% 20%, #2b62d1 0, transparent 45%), linear-gradient(135deg, #0b2462, #1b48a8); color: #fff; padding-block: 2.8rem 4rem; overflow: hidden; }
-.rw-hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
-.rw-brand { display: inline-block; padding: .35rem .9rem; border: 1px solid rgba(255, 255, 255, .35); border-radius: 99px; font: 500 .82rem var(--font-alt); margin-bottom: 1rem; }
-.rw-hero .sec-h { color: #fff; font: 800 clamp(2.2rem, 5vw, 3.7rem)/1.05 var(--font-alt); text-transform: uppercase; }
-.rw-hero .sec-h span { display: block; color: var(--acc); }
-.rw-tag { font: italic 500 1.2rem var(--font-alt); margin-top: .9rem; opacity: .92; }
-.rw-dates { display: inline-flex; flex-direction: column; margin-top: 1.4rem; padding: .7rem 1.1rem; background: var(--acc); color: var(--b2); border-radius: 8px; font: 700 1.05rem var(--font-alt); }
-.rw-dates span { font: 500 .78rem var(--font-alt); text-transform: uppercase; letter-spacing: .08em; }
-.rw-by { margin-top: 1rem; color: rgba(255, 255, 255, .85); font-size: .95rem; }
-.rw-cover { justify-self: center; }
-.rw-cover img { width: min(380px, 100%); border-radius: 14px; transform: rotate(3deg); box-shadow: 0 30px 60px rgba(0, 0, 0, .45); border: 6px solid #fff; }
-.rw-stats { background: var(--acc); color: var(--b2); }
-.rw-stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-.rw-stats div { padding: 1.4rem 1rem; text-align: center; }
-.rw-stats div + div { border-left: 1px solid rgba(14, 42, 107, .15); }
-.rw-stats b { display: block; font: 800 1.7rem var(--font-alt); }
-.rw-stats span { font-size: .88rem; }
-.rw-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
-.rw-steps li { position: relative; padding: 2.2rem 1.5rem 1.6rem; border-radius: 16px; background: var(--e-tint); }
-.rw-steps li b { position: absolute; top: -20px; left: 1.5rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--acc); color: var(--b2); font: 800 1.1rem var(--font-alt); box-shadow: 0 0 0 5px #fff; }
-.rw-steps h3 { color: var(--b2); font-size: 1.1rem; margin-bottom: .4rem; }
-.rw-steps p { color: var(--muted); font-size: .92rem; }
-.rw-cat { background: var(--e-tint); }
-.gift-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2rem; }
-.gift-filters button { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1rem; border: 1px solid #cfd8ec; border-radius: 99px; background: #fff; color: var(--b2); font: 600 .86rem var(--font-alt); cursor: pointer; transition: all .2s; }
-.gift-filters button span { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 .3rem; border-radius: 99px; background: var(--e-tint); font-size: .72rem; }
-.gift-filters button.on { background: var(--b2); border-color: var(--b2); color: #fff; }
-.gift-filters button.on span { background: var(--acc); color: var(--b2); }
-.gift-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.3rem 1.1rem; }
-.gift { display: grid; gap: .35rem; align-content: start; animation: e-pop .35s both; }
-.gift-pic { display: block; aspect-ratio: 388 / 448; border-radius: 14px; overflow: hidden; background: #fbd400; transition: transform .25s, box-shadow .25s; }
-.gift-pic img { width: 100%; height: 100%; object-fit: cover; }
-.gift:hover .gift-pic { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(14, 42, 107, .18); }
-.gift-pts { color: var(--b1); font: 500 .82rem var(--font-alt); margin-top: .3rem; }
-.gift-pts b { font-size: 1.05rem; color: var(--b2); }
-.gift h3 { font: 500 .92rem/1.35 var(--font-alt); color: var(--ink); }
-.rw-enrol { background: var(--b2); color: #fff; padding-block: 4rem; }
-.rw-enrol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-.rw-bubble { position: relative; padding: 2.4rem 2rem; border: 3px dashed var(--acc); border-radius: 28px; }
-.rw-bubble::after { content: ""; position: absolute; left: 50px; bottom: -34px; width: 30px; height: 34px; border-left: 3px dashed var(--acc); transform: skewX(20deg); }
-.rw-bubble h2 { color: #fff; font: 800 clamp(2.2rem, 5vw, 3.6rem)/1.05 var(--font-alt); }
-.rw-enrol h3 { color: #fff; font: 700 1.6rem var(--font-alt); }
-.rw-pill { display: inline-block; margin: .8rem 0; padding: .45rem 1.3rem; background: var(--acc); color: var(--b2); font: 700 1.1rem var(--font-alt); border-radius: 4px; }
-.rw-enrol p { color: rgba(255, 255, 255, .85); }
-.rw-contacts { list-style: none; padding: 0; margin: 1.2rem 0 1.5rem; display: grid; gap: .5rem; }
-.rw-contacts li { display: flex; align-items: center; gap: .6rem; }
-.rw-contacts svg { width: 18px; height: 18px; color: var(--acc); }
-.rw-contacts a { color: #fff; text-decoration: none; font-weight: 600; }
-
 /* =================== Eastman: grid tie + hybrid =================== */
 .eg-hero, .eh-hero { background: radial-gradient(circle at 85% 30%, rgba(80, 140, 255, .35) 0, transparent 50%), linear-gradient(135deg, #0b2462, #1b48a8); color: #fff; padding-block: 2.8rem 3.5rem; overflow: hidden; }
 .eg-hero-grid, .eh-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2.5rem; align-items: center; }
@@ -498,6 +448,26 @@
 .aq-adv h3 { color: #fff; margin-bottom: .8rem; }
 .aq-adv .e-ticks svg { color: var(--acc); }
 
+/* Amaron rack mountable 4.8 kWh lithium pack */
+.lv-hero { background: radial-gradient(circle at 85% 30%, #3a5a1a 0, transparent 45%), #1b1f17; color: #fff; padding-block: 3rem; overflow: hidden; }
+.lv-hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: center; }
+.lv-hero .sec-h { color: #fff; font: 700 clamp(1.9rem, 4vw, 2.8rem)/1.12 var(--font-alt); }
+.lv-hero .sec-h span { color: var(--acc); }
+.lv-hero p { color: rgba(255, 255, 255, .85); margin-top: 1rem; }
+.lv-model { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; padding: .7rem 1.1rem; border-radius: 10px; background: var(--b1); color: #fff !important; font: 600 .95rem var(--font-alt); }
+.lv-model b { font-size: 1.15rem; }
+.lv-model span { font-weight: 400; font-size: .85rem; opacity: .9; }
+.lv-pack img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 24px 50px rgba(0, 0, 0, .45), 0 0 0 1px rgba(140, 198, 63, .35); }
+.lv-keys { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.4rem 0 0; padding: 0; }
+.lv-keys li { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(140, 198, 63, .3); }
+.lv-keys svg { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 12px; background: var(--b1); color: #fff; }
+.lv-keys span { color: rgba(255, 255, 255, .8); font-size: .9rem; line-height: 1.4; }
+.lv-keys b { display: block; color: #fff; font: 700 1.5rem/1.2 var(--font-alt); }
+.lv-pics { display: grid; grid-template-columns: 767fr 1646fr; gap: 1.2rem; align-items: end; margin-bottom: 2.5rem; }
+.lv-pics figure { margin: 0; }
+.lv-pics img { width: 100%; height: auto; border-radius: 14px; background: #fff; box-shadow: 0 14px 30px rgba(28, 33, 48, .1); }
+.lv-pics figcaption { margin-top: .5rem; font: 600 .82rem var(--font-alt); color: var(--muted); }
+
 /* =================== responsive =================== */
 @media (max-width: 1100px) {
   .bcard { grid-template-columns: 1fr; }
@@ -510,20 +480,21 @@
   .am-uses { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 980px) {
+  .lv-hero-grid { grid-template-columns: 1fr; }
+  .lv-keys { grid-template-columns: 1fr; }
   .drop-wide { translate: none; min-width: 0; }
   .drop-energy { border-left: 0; padding-left: 0; }
   .bi-grid, .bcards.three { grid-template-columns: 1fr; }
   .bi-stats { grid-template-columns: 1fr 1fr; }
   .bi-stats div:nth-child(3) { border-left: 0; }
   .bi-stats div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .rw-hero-grid, .eg-hero-grid, .eh-hero-grid, .mx-hero-grid, .pd-hero-grid, .af-hero-grid, .aq-hero-grid,
-  .rw-enrol-grid, .eg-series, .eg-two, .eg-app-grid, .eh-models, .md-tower, .md-alt, .mb-two, .pd-spec, .pd-gan-grid,
+  .eg-hero-grid, .eh-hero-grid, .mx-hero-grid, .pd-hero-grid, .af-hero-grid, .aq-hero-grid,
+  .eg-series, .eg-two, .eg-app-grid, .eh-models, .md-tower, .md-alt, .mb-two, .pd-spec, .pd-gan-grid,
   .ag-intro, .af-spec, .aq-spec, .e-quote-grid, .af-variants, .aq-variants { grid-template-columns: 1fr; }
   .md-alt.rev .md-alt-pic { order: 0; }
   .eg-why, .pd-mods { grid-template-columns: 1fr 1fr; }
   .eh-wins { grid-template-columns: 1fr; }
   .eh-hero-pics { min-height: 360px; max-width: 520px; width: 100%; margin-inline: auto; }
-  .rw-steps { grid-template-columns: 1fr; gap: 2rem; }
   .e-sheet { grid-template-columns: 1fr; }
   .eg-hero-pics { min-height: 320px; max-width: 520px; width: 100%; margin-inline: auto; }
   .am-range .wrap { grid-template-columns: repeat(3, 1fr); }
@@ -539,13 +510,8 @@
   .eh-vs-row > * { padding: .7rem 1rem; }
   .eh-vs-row .no::before { content: "Transformer based: "; font-weight: 600; }
   .eh-home { min-height: 420px; }
-  .rw-stats .wrap { grid-template-columns: 1fr 1fr; }
-  .rw-stats div:nth-child(3) { border-left: 0; }
-  .rw-stats div:nth-child(n + 3) { border-top: 1px solid rgba(14, 42, 107, .15); }
   .mx-stats .wrap { grid-template-columns: 1fr 1fr; }
   .mx-stats div { border-left: 0 !important; border-top: 1px solid rgba(255, 255, 255, .15); }
-  .gift-grid { grid-template-columns: 1fr 1fr; gap: 1rem .8rem; }
-  .gift h3 { font-size: .85rem; }
   .e-ticks.two, .pd-feats, .pd-gan ul { grid-template-columns: 1fr; }
   .e-pick-body { grid-template-columns: 1fr; }
   .e-pick-vis { min-height: 0; }
@@ -559,7 +525,6 @@
   .e-sheet > div { grid-template-columns: 1fr; gap: .15rem; }
   .md-bleed, .mb-hero { min-height: 480px; }
   .eg-hero-pics { min-height: 260px; }
-  .rw-bubble { padding: 1.6rem 1.3rem; }
 }
 
 /* ---------- brand page hero strip (site PageBanner layout in brand colours) ---------- */

@@ -1,12 +1,11 @@
 import { EnergyBanner, QuoteSection, OtherBrands, brandTheme } from './Blocks';
-import { RewardsPage, GridTiePage, HybridPage } from './EastmanPages';
+import { GridTiePage, HybridPage } from './EastmanPages';
 import { MideaAioPage, MideaPowerX1Page, MideaBatteryPage, MideaPowerDeckPage, MideaFacts } from './MideaPages';
-import { AmaronGridPage, AmaronFlexPage, AmaronQuantaPage, AmaronUses, AmaraRajaBand } from './AmaronPages';
+import { AmaronGridPage, AmaronFlexPage, AmaronQuantaPage, AmaronLvPage, AmaronUses, AmaraRajaBand } from './AmaronPages';
 import { ENERGY_PRODUCTS, eimg } from '@/data/energy';
 
 // Section layout for each product (the product's `design` in data/energy.js).
 const DESIGNS = {
-  rewards: RewardsPage,
   'eastman-gridtie': GridTiePage,
   'eastman-hybrid': HybridPage,
   'midea-aio': MideaAioPage,
@@ -16,16 +15,15 @@ const DESIGNS = {
   'amaron-grid': AmaronGridPage,
   'amaron-flex': AmaronFlexPage,
   'amaron-quanta': AmaronQuantaPage,
+  'amaron-lv': AmaronLvPage,
 };
 
 const QUOTE = {
-  eastman: { title: 'Order Eastman products and earn points', text: 'Assure Energy System supplies and installs Eastman solar inverters. Send us your requirement and we will share a quote.' },
   'amara-raja': { text: 'Share your site, connected load and the problem you want to solve (peak shaving, DG abatement, backup or arbitrage). We will work with Amara Raja on sizing and a proposal.' },
 };
 
 // Banner photo for each brand page and the part of it to keep in view.
 const BANNER = {
-  eastman: ['ip65-home', 'center 70%'],
   'eastman-solar': ['eastman-home', 'center 45%'],
   midea: ['midea-ocean', 'center 35%'],
   'amara-raja': ['amaron-hero', 'center 62%'],

@@ -2,9 +2,9 @@
 //  Inverters & Energy Storage: brands, product pages and spec tables.
 //  Content and images come from the brand catalogues (PDFs):
 //   - Eastman Solar Grid Tie Inverters (EAPL/ONGRID/2026/V1)
-//   - Eastman PartnerFirst Rewards Gift Catalogue (2026)
 //   - Midea Product Catalog 2026
 //   - Amara Raja / Amaron BESS folder
+//   - Amaron Rack Mountable 4.8 kWh Lithium Pack data sheet (AS0480048)
 //  Images live in public/img/energy.
 // ------------------------------------------------------------------
 
@@ -14,25 +14,6 @@ export const eimg = (name) => `${IMG}${name}.webp`;
 // One page per brand (/products/<brand slug>). Each item is a section on that
 // page; design = which section layout renders it (see components/energy).
 export const ENERGY_BRANDS = [
-  {
-    key: 'eastman',
-    name: 'Eastman',
-    slug: 'eastman',
-    tagline: 'PartnerFirst Rewards: Gift Catalogue',
-    thumb: 'gift-cover',
-    intro: 'PartnerFirst Rewards is Eastman\'s exclusive dealer loyalty program for 2026. Partners earn points on Eastman purchases and redeem them for 60+ rewards, from appliances and phones to holidays and cars.',
-    stats: [['62', 'Rewards'], ['10,001+', 'Points to start'], ['3', 'Holidays'], ['2026', 'Program year']],
-    items: [
-      {
-        slug: 'eastman-partnerfirst-rewards',
-        title: 'PartnerFirst Rewards: Gift Catalogue',
-        navTitle: 'PartnerFirst Rewards: Gift Catalogue',
-        short: 'Eastman dealer loyalty program: earn points on every purchase and redeem them for 60+ rewards, from TVs to cars.',
-        thumb: 'gift-cover',
-        design: 'rewards',
-      },
-    ],
-  },
   {
     key: 'eastman-solar',
     name: 'Eastman Solar',
@@ -108,9 +89,9 @@ export const ENERGY_BRANDS = [
     key: 'amara-raja',
     name: 'Amara Raja',
     slug: 'amara-raja',
-    tagline: 'Amaron Grid, Flex & Quanta Solar BESS',
+    tagline: 'Amaron BESS & 48 V Lithium Battery Packs',
     thumb: 'amaron-grid',
-    intro: 'Amara Raja, a name India has trusted since 1991, offers three lithium-ion battery energy storage solutions for commercial and industrial sites, from small offices to airports and data centres.',
+    intro: 'Amara Raja, a name India has trusted since 1991, offers lithium-ion energy storage for commercial and industrial sites, from a 4.8 kWh rack-mounted 48 V battery pack to multi-MWh systems for airports and data centres.',
     stats: [['35 years', 'In energy storage'], ['50 M+', 'Batteries a year'], ['60+', 'Countries'], ['40%', 'Of India\'s data centres']],
     items: [
       {
@@ -136,6 +117,14 @@ export const ENERGY_BRANDS = [
         short: 'Solar energy storage for small businesses: 25 kW / 50 kWh LFP racks, up to 250 kWh.',
         thumb: 'amaron-quanta',
         design: 'amaron-quanta',
+      },
+      {
+        slug: 'amaron-rack-lithium-pack-4-8kwh',
+        title: 'Amaron Rack Mountable 4.8 kWh Lithium Pack',
+        navTitle: 'Rack Lithium Pack 4.8 kWh',
+        short: '48 V, 100 Ah LFP battery pack (ESS-LV series). Parallel up to 10 packs for 4.8 to 48 kWh of backup.',
+        thumb: 'amaron-lv-pack',
+        design: 'amaron-lv',
       },
     ],
   },
@@ -629,6 +618,38 @@ export const AMARON_QUANTA_SPECS = [
   ['Enclosure', 'IP20'],
 ];
 
+// Amaron Rack Mountable 4.8 kWh Lithium Pack, model AS0480048 (data sheet).
+export const AMARON_LV_SPECS = [
+  ['Cell type', 'LFP'],
+  ['Nominal energy', '4.8 kWh'],
+  ['Nominal capacity', '100 Ah @ 0.2C, 25 °C'],
+  ['Operating voltage range', '42 V – 54 V'],
+  ['Nominal charge voltage', '54 V'],
+  ['Recommended continuous charge current', '30 A'],
+  ['Max. charge current', '50 A'],
+  ['Discharge cut-off voltage', '42 V'],
+  ['Recommended continuous discharge current', '30 A'],
+  ['Max. discharge current', '50 A'],
+  ['Depth of discharge (DoD)', '80%'],
+  ['Operating temperature (charge)', '0 °C – 55 °C'],
+  ['Operating temperature (discharge)', '-20 °C – 55 °C'],
+  ['Dimensions (L × W × H, with base)', '442 × 400 × 130 mm (± 2 mm)'],
+  ['Weight', '41 kg (± 1 kg)'],
+  ['IP rating', 'IP20'],
+  ['Expansion', 'Max. 10 in parallel'],
+  ['Colour', 'Black'],
+  ['Communication', 'Pack level RS485 & CAN (charging source)'],
+  ['Cooling', 'Natural'],
+  ['Ah efficiency', '≥ 98%'],
+  ['Cycle life', '3500 cycles @ 80% DoD, 25 °C'],
+  ['Design life', '10 years (@ 25 °C)'],
+  ['Installation', 'Rack type'],
+  ['Allowed humidity', '≤ 95% RH'],
+  ['Altitude', '< 2000 m'],
+  ['Protections', 'Over charge, over discharge, over temperature, over current, short circuit'],
+  ['Technically complies', 'UN 38.3, IEC 62619, IEC 62620'],
+];
+
 export const AMARA_RAJA_FACTS = [
   ['35 years', 'in energy storage technologies'],
   ['$1.4 billion+', 'company with a proven track record'],
@@ -644,84 +665,4 @@ export const AMARON_USES = [
   { t: 'Process industries', img: 'app-process', p: ['DG abatement', 'Critical process operations', 'Peak power management', 'Energy banking'] },
   { t: 'Construction, agriculture, mining', img: 'app-construction', p: ['DG abatement', 'EV charging', 'Power tools operation', 'Community micro grids'] },
   { t: 'Mini grids', img: 'app-minigrid', p: ['Last mile connectivity', 'Village electrification', 'Rural development'] },
-];
-
-// ============================ EASTMAN REWARDS ============================
-// img = tile cropped from the gift catalogue (public/img/energy/gifts)
-// c = category used by the filter
-const G = (pg, n, pts, t, c) => ({ img: `gift-p${pg}-${n}`, pts, t, c });
-export const GIFTS = [
-  G(2, 1, 10001, '25L Solo Microwave Oven', 'home'),
-  G(2, 2, 12000, '60W Premium Bluetooth Speaker', 'audio'),
-  G(2, 3, 14000, 'Smart LED TV (32")', 'tv'),
-  G(2, 4, 16000, '80 cm (32") QLED HD TV', 'tv'),
-  G(2, 5, 18000, 'Premium Home Theatre System', 'audio'),
-  G(2, 6, 20001, '32" LED TV', 'tv'),
-  G(2, 7, 20001, 'Amazon Echo Show 5 Speaker', 'audio'),
-  G(2, 8, 22000, 'Realme Phone 80X 5G (6GB RAM, 128GB)', 'mobile'),
-  G(2, 9, 24000, 'Samsung Galaxy M17 5G (4GB RAM, 128GB)', 'mobile'),
-  G(3, 1, 26000, '180 Litre 4-Star Refrigerator', 'home'),
-  G(3, 2, 28000, '7 Kg Fully Automatic Top Load Washing Machine', 'home'),
-  G(3, 3, 30001, '215 Litre Refrigerator', 'home'),
-  G(3, 4, 32000, 'Primebook 2 Pro 2025 Laptop', 'computer'),
-  G(3, 5, 34000, 'Premium Party Speaker', 'audio'),
-  G(3, 6, 36000, 'SmartChoice Tab Plus (8GB RAM, 256GB)', 'computer'),
-  G(3, 7, 38000, '215 Litre Frost Free Triple Door Refrigerator', 'home'),
-  G(3, 8, 40001, 'Front Load Automatic Washing Machine', 'home'),
-  G(3, 9, 40001, 'Apple Watch SE 3', 'mobile'),
-  G(4, 1, 42000, '7 Kg 5 Star Front Load Washing Machine', 'home'),
-  G(4, 2, 44000, '43" Smart TV', 'tv'),
-  G(4, 3, 46000, 'SmartChoice Idea Tab Pro', 'computer'),
-  G(4, 4, 48000, 'GoPro Hero 12', 'audio'),
-  G(4, 5, 50001, '1.5 Ton Air Conditioner', 'home'),
-  G(4, 6, 52000, '9 Kg 5 Star Front Load Washing Machine', 'home'),
-  G(4, 7, 54000, 'Samsung Galaxy S24 FE', 'mobile'),
-  G(4, 8, 54000, 'Samsung Galaxy A37 5G (8GB RAM, 256GB)', 'mobile'),
-  G(4, 9, 56000, '2 Ton Air Conditioner', 'home'),
-  G(5, 1, 58000, 'Sony XV800 Party Speaker', 'audio'),
-  G(5, 2, 60001, 'Laptop (500 GB)', 'computer'),
-  G(5, 3, 62000, '55" Smart TV', 'tv'),
-  G(5, 4, 62000, 'LG 1.5 Ton 5 Star AC', 'home'),
-  G(5, 5, 64000, 'Apple iPad 10th Gen', 'computer'),
-  G(5, 6, 66000, 'TATA Voltas Beko 563L Side by Side Refrigerator', 'home'),
-  G(5, 7, 68000, '65" Smart TV', 'tv'),
-  G(5, 8, 70001, 'Thailand Trip (3N/4D)', 'travel'),
-  G(5, 9, 70001, 'Haier 2 Door Side by Side Refrigerator', 'home'),
-  G(6, 1, 72000, 'Lenovo IdeaPad Slim 5 Ryzen 5', 'computer'),
-  G(6, 2, 74000, 'Sony DSLR Camera', 'audio'),
-  G(6, 3, 76000, 'Apple iPad Air 11"', 'computer'),
-  G(6, 4, 78000, 'Apple iPhone 15', 'mobile'),
-  G(6, 5, 80001, 'Singapore Trip (3N/4D)', 'travel'),
-  G(6, 6, 80001, 'MacBook Neo 13" Laptop', 'computer'),
-  G(6, 7, 82000, 'OnePlus 15 (12GB, 256GB)', 'mobile'),
-  G(6, 8, 84000, 'iQOO 15 Legend', 'mobile'),
-  G(6, 9, 86000, 'Vivo X300 5G', 'mobile'),
-  G(7, 1, 88000, 'iPhone 16', 'mobile'),
-  G(7, 2, 90001, 'Europe Trip (3N/4D)', 'travel'),
-  G(7, 3, 90001, 'iPhone 17E 512 GB', 'mobile'),
-  G(7, 4, 92000, 'Intel Core 5 Gaming Laptop', 'computer'),
-  G(7, 5, 94000, 'iPhone 16 Plus', 'mobile'),
-  G(7, 6, 96000, 'MacBook Air 2025', 'computer'),
-  G(7, 7, 98000, '85" Smart TV', 'tv'),
-  G(7, 8, 100001, 'Electric Scooter (ex-showroom)', 'vehicle'),
-  G(7, 9, 100001, 'Activa 125 Scooter', 'vehicle'),
-  G(8, 1, 102000, '75" QD Mini LED Google TV', 'tv'),
-  G(8, 2, 104000, 'Samsung 633L Double Door Refrigerator', 'home'),
-  G(8, 3, 106000, 'Apple Watch Ultra', 'mobile'),
-  G(8, 4, 108000, 'Samsung Galaxy S25 Ultra', 'mobile'),
-  G(8, 5, 110001, 'TVS Apache RTR Motorcycle (ex-showroom)', 'vehicle'),
-  G(8, 6, 250001, 'Royal Enfield Bullet 350 (ex-showroom)', 'vehicle'),
-  G(8, 7, 500001, 'Maruti Suzuki Alto K10 (ex-showroom)', 'vehicle'),
-  G(8, 8, 1000001, 'Maruti Suzuki Baleno (ex-showroom)', 'vehicle'),
-];
-
-export const GIFT_FILTERS = [
-  ['all', 'All rewards'],
-  ['tv', 'TVs'],
-  ['mobile', 'Phones & watches'],
-  ['computer', 'Laptops & tablets'],
-  ['home', 'Home appliances'],
-  ['audio', 'Audio & cameras'],
-  ['travel', 'Holidays'],
-  ['vehicle', 'Two & four wheelers'],
 ];

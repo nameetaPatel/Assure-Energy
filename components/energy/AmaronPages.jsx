@@ -1,7 +1,7 @@
 import Icon from '@/components/Icon';
 import { EHead, Ticks, SpecSheet } from './Blocks';
 import { Picker } from './Interactive';
-import { AMARON_GRID_SPECS, AMARON_FLEX_SPECS, AMARON_QUANTA_SPECS, AMARA_RAJA_FACTS, AMARON_USES, eimg } from '@/data/energy';
+import { AMARON_GRID_SPECS, AMARON_FLEX_SPECS, AMARON_QUANTA_SPECS, AMARON_LV_SPECS, AMARA_RAJA_FACTS, AMARON_USES, eimg } from '@/data/energy';
 
 const CERTS = ['IS-17017 (ICAT PMP certified)', 'CE', 'IP69 connectors', 'IP55 cabinet', 'IEC 60309 & IEC 62196 connectors', 'IATF 16949:2016', 'ARAI certified', 'Data protection', 'Made in India'];
 
@@ -260,6 +260,71 @@ export function AmaronQuantaPage({ p }) {
               <li key={t}><Icon name={i} />{t}</li>
             ))}
           </ul>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ===================================================================
+//  Amaron Rack Mountable 4.8 kWh Lithium Pack (ESS-LV series)
+// ===================================================================
+const LV_KEYS = [
+  ['10', 'packs in parallel per rack', 'grid'],
+  ['5 years', 'warranty', 'shield'],
+  ['3500+', 'cycles: long life with LFP technology', 'bolt'],
+];
+
+export function AmaronLvPage({ p }) {
+  // 4.8 kWh per pack, up to 10 packs in parallel (48 kWh). Usable at 80% DoD.
+  const sizes = [1, 2, 4, 6, 8, 10].map((n) => ({
+    key: n,
+    label: `${(4.8 * n).toLocaleString('en-IN', { maximumFractionDigits: 1 })} kWh`,
+    visual: n,
+    stats: [
+      ['Nominal energy', `${(4.8 * n).toLocaleString('en-IN', { maximumFractionDigits: 1 })} kWh`],
+      ['Usable at 80% DoD', `${(3.84 * n).toLocaleString('en-IN', { maximumFractionDigits: 1 })} kWh`],
+      ['Capacity', `${100 * n} Ah @ 48 V`],
+      ['Packs', `${n} × AS0480048`],
+    ],
+  }));
+  return (
+    <div className="e-prod" id={p.slug}>
+      <section className="lv-hero">
+        <div className="wrap">
+          <div className="lv-hero-grid">
+            <div>
+              <span className="e-kick light">Amara Raja · ESS-LV Series</span>
+              <h2 className="sec-h">Amaron Rack Mountable <span>4.8 kWh</span> Lithium Pack</h2>
+              <p>Safe, reliable Amaron lithium battery packs for energy storage. Built for reliable, continuous backup power and for optimising energy consumption in commercial and industrial (C&amp;I) sites, from 4.8 kWh to 48 kWh at 48 V.</p>
+              <p className="lv-model">Model No: <b>AS0480048</b><span>LFP · 48 V · 100 Ah · 4800 Wh</span></p>
+            </div>
+            <div className="lv-pack"><img src={eimg('amaron-lv-pack')} alt="Front panel of the Amaron Lithium Series 48 V 100 Ah 4800 Wh battery pack" /></div>
+          </div>
+          <ul className="lv-keys">
+            {LV_KEYS.map(([b, t, i]) => <li key={t}><Icon name={i} /><span><b>{b}</b>{t}</span></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap md-tower">
+          <div>
+            <EHead kicker="Stationary energy storage" title="Scale from 4.8 kWh to 48 kWh" text="Each pack stores 4.8 kWh. Parallel up to 10 packs in a rack as your backup needs grow." />
+            <Ticks items={['LFP (lithium ferrophosphate) cells', 'RS485 & CAN communication with the charging source', 'Natural cooling, no fans to maintain', 'Built-in protection against over charge, over discharge, over temperature, over current and short circuit']} />
+          </div>
+          <Picker title="Battery bank size" options={sizes} unitLabel="pack" />
+        </div>
+      </section>
+
+      <section className="sec soft">
+        <div className="wrap">
+          <EHead kicker="Detailed technical specifications" title="Amaron 4.8 kWh lithium pack (AS0480048)" />
+          <div className="lv-pics">
+            <figure><img src={eimg('amaron-lv-cabinet')} alt="Amaron lithium packs installed in an outdoor rack cabinet" loading="lazy" /><figcaption>Packs in a rack cabinet</figcaption></figure>
+            <figure><img src={eimg('amaron-lv-racks')} alt="Four racks of Amaron lithium packs connected in parallel" loading="lazy" /><figcaption>Multi-rack installation</figcaption></figure>
+          </div>
+          <SpecSheet rows={AMARON_LV_SPECS} />
         </div>
       </section>
     </div>

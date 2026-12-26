@@ -97,8 +97,8 @@ export function OtherBrands({ current }) {
 }
 
 // Product photos on transparent backgrounds are shown whole; scenes fill the frame.
-const CUTOUT = /gridxcel|solarlink|amaron-(grid|flex|quanta)|gift-cover/;
-const THEME = { eastman: 'th-eastman', 'eastman-solar': 'th-eastman', midea: 'th-midea', 'amara-raja': 'th-amaron' };
+const CUTOUT = /gridxcel|solarlink|amaron-(grid|flex|quanta)/;
+const THEME = { 'eastman-solar': 'th-eastman', midea: 'th-midea', 'amara-raja': 'th-amaron' };
 export const brandTheme = (key) => THEME[key];
 
 // Brand card used on the Products page and at the foot of brand pages.
